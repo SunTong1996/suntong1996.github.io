@@ -1664,6 +1664,17 @@ footer {
 
 /* 内容入口 */
 .content-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.content-grid-3 { grid-template-columns:repeat(3,1fr); }
+.content-sub { font-size:15.5px; margin:26px 0 14px; color:var(--primary-color); display:flex; gap:8px; align-items:center; }
+.content-note { margin-top:14px; font-size:12.5px; color:var(--text-light); }
+.acct-tag { display:inline-block; margin-top:9px; font-size:11px; color:var(--accent-color); border:1px solid rgba(155,89,182,.35); border-radius:999px; padding:1px 10px; }
+.headline-src { font-size:12.5px; opacity:.78; margin-top:10px; }
+.headline-src a { color:#fff; text-decoration:underline; }
+.reports-title { margin:34px 0 10px; font-size:17px; display:flex; gap:9px; align-items:center; color:var(--primary-color); }
+.report-list { display:grid; grid-template-columns:1fr 1fr; gap:6px 26px; }
+.report-list li { display:flex; justify-content:space-between; gap:14px; border-bottom:1px dashed var(--border-color); padding:9px 0; font-size:13.5px; }
+.report-list li a { font-weight:600; line-height:1.5; }
+.report-list li span { color:var(--text-light); font-size:11.5px; white-space:nowrap; padding-top:2px; }
 .content-card { display:block; text-align:center; background:var(--card-bg); border:1px solid var(--border-color); border-radius:14px;
   padding:26px 18px; color:var(--text-color); box-shadow:var(--card-shadow); transition:var(--transition); }
 .content-card:hover { transform:translateY(-4px); border-color:var(--primary-color); color:var(--text-color); }
@@ -1676,7 +1687,12 @@ footer {
   .dual-timeline, .research-grid { grid-template-columns:1fr; }
   .stack-groups { grid-template-columns:1fr; }
   .content-grid { grid-template-columns:1fr 1fr; }
+  .content-grid-3 { grid-template-columns:1fr 1fr; }
+  .report-list { grid-template-columns:1fr; }
   .stat-strip, .project-stats { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width: 640px) {
+  .content-grid, .content-grid-3 { grid-template-columns:1fr; }
 }
 @media (max-width: 768px) {
   .hero-actions { flex-direction:column; align-items:center; }
