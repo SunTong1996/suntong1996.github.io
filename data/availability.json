@@ -1,0 +1,755 @@
+{
+ "version": 1,
+ "timezone": "Asia/Shanghai",
+ "generated_at": "2026-12-05T10:59:03.012+08:00",
+ "window": {
+  "days": 14,
+  "start_hour": 9,
+  "end_hour": 21,
+  "slot_minutes": 60
+ },
+ "days": [
+  {
+   "date": "2026-12-05",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "busy"
+    },
+    {
+     "start": "10:00",
+     "status": "busy"
+    },
+    {
+     "start": "11:00",
+     "status": "busy"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "busy"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "busy"
+    },
+    {
+     "start": "19:00",
+     "status": "busy"
+    },
+    {
+     "start": "20:00",
+     "status": "busy"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "busy"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "busy"
+    },
+    {
+     "start": "16:00",
+     "status": "busy"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "busy"
+    },
+    {
+     "start": "19:00",
+     "status": "busy"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "busy"
+    },
+    {
+     "start": "10:00",
+     "status": "busy"
+    },
+    {
+     "start": "11:00",
+     "status": "busy"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "busy"
+    },
+    {
+     "start": "19:00",
+     "status": "busy"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "slots": [
+    {
+     "start": "09:00",
+     "status": "free"
+    },
+    {
+     "start": "10:00",
+     "status": "free"
+    },
+    {
+     "start": "11:00",
+     "status": "free"
+    },
+    {
+     "start": "12:00",
+     "status": "busy"
+    },
+    {
+     "start": "13:00",
+     "status": "free"
+    },
+    {
+     "start": "14:00",
+     "status": "free"
+    },
+    {
+     "start": "15:00",
+     "status": "free"
+    },
+    {
+     "start": "16:00",
+     "status": "free"
+    },
+    {
+     "start": "17:00",
+     "status": "busy"
+    },
+    {
+     "start": "18:00",
+     "status": "free"
+    },
+    {
+     "start": "19:00",
+     "status": "free"
+    },
+    {
+     "start": "20:00",
+     "status": "free"
+    }
+   ]
+  }
+ ]
+}

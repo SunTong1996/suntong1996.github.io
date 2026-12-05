@@ -1,533 +1,287 @@
-// 滚动平滑效果
-document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        
-        if (targetElement) {
-            window.scrollTo({
-                top: targetElement.offsetTop - 70, // 考虑导航栏的高度
-                behavior: 'smooth'
-            });
-        }
-    });
-});
+'use strict';
 
-// 导航栏滚动效果和当前部分高亮
-window.addEventListener('scroll', () => {
-    const nav = document.querySelector('nav');
-    if (window.scrollY > 100) {
-        nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-    } else {
-        nav.style.boxShadow = 'none';
+document.addEventListener('DOMContentLoaded', function () {
+    var htmlEl = document.documentElement;
+
+    // 当前年份
+    var yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // 主题切换
+    var themeToggle = document.getElementById('theme-toggle');
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme'); } catch (e) { /* ignore */ }
+    if (savedTheme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        if (themeToggle) themeToggle.checked = true;
     }
-    
-    // 高亮当前滚动到的部分
-    highlightCurrentSection();
-    
-    // 显示或隐藏返回顶部按钮
-    const backToTopButton = document.getElementById('back-to-top');
-    if (window.scrollY > 300) {
-        backToTopButton.classList.add('show');
-    } else {
-        backToTopButton.classList.remove('show');
-    }
-});
-
-// 高亮当前部分
-function highlightCurrentSection() {
-    const sections = document.querySelectorAll('.section');
-    const navLinks = document.querySelectorAll('nav a');
-    
-    let currentSection = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        const sectionHeight = section.clientHeight;
-        const sectionId = section.getAttribute('id');
-        
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            currentSection = sectionId;
-        }
-    });
-    
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentSection}`) {
-            link.classList.add('active');
-        }
-    });
-}
-
-// 返回顶部按钮功能
-document.getElementById('back-to-top').addEventListener('click', () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-});
-
-// 暗黑模式切换
-const themeToggle = document.getElementById('theme-toggle');
-const htmlElement = document.documentElement;
-
-// 检查本地存储中的主题设置
-if (localStorage.getItem('theme') === 'dark') {
-    htmlElement.setAttribute('data-theme', 'dark');
-    themeToggle.checked = true;
-}
-
-themeToggle.addEventListener('change', function() {
-    if (this.checked) {
-        htmlElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-    } else {
-        htmlElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-    }
-});
-
-// 打字效果函数
-function typeWriter(element, text, speed = 100) {
-    let i = 0;
-    element.textContent = '';
-    
-    function type() {
-        if (i < text.length) {
-            element.textContent += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    
-    type();
-}
-
-// 技能进度条动画
-function animateSkillBars() {
-    const skillBars = document.querySelectorAll('.skill-progress');
-    
-    skillBars.forEach(bar => {
-        const percent = bar.getAttribute('data-percent') + '%';
-        bar.style.width = '0%';
-        
-        setTimeout(() => {
-            bar.style.width = percent;
-        }, 200);
-    });
-}
-
-// 检测元素是否在视口中
-function isInViewport(element) {
-    const rect = element.getBoundingClientRect();
-    return (
-        rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
-        rect.bottom >= 0
-    );
-}
-
-// 监听滚动以触发技能进度条动画
-let skillsAnimated = false;
-window.addEventListener('scroll', () => {
-    if (!skillsAnimated) {
-        const skillsSection = document.getElementById('skills');
-        if (isInViewport(skillsSection)) {
-            animateSkillBars();
-            skillsAnimated = true;
-        }
-    }
-});
-
-// 页面加载动画
-document.addEventListener('DOMContentLoaded', function() {
-    // 设置当前年份
-    const currentYear = document.getElementById('current-year');
-    if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
+    if (themeToggle) {
+        themeToggle.addEventListener('change', function () {
+            var theme = this.checked ? 'dark' : 'light';
+            htmlEl.setAttribute('data-theme', theme);
+            try { localStorage.setItem('theme', theme); } catch (e) { /* ignore */ }
+        });
     }
 
-    // 导航平滑滚动
-    document.querySelectorAll('nav a, .footer-nav a').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+    // 平滑滚动（导航、页脚、页内锚点）
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+            var targetId = this.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            var targetEl = document.querySelector(targetId);
+            if (!targetEl) return;
             e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-            
-            if (targetElement) {
-                const offsetTop = targetElement.offsetTop - 70;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-                
-                // 更新URL但不跳转
-                history.pushState(null, null, targetId);
-            }
+            var navH = document.querySelector('nav');
+            var offset = (navH ? navH.offsetHeight : 60) + 10;
+            window.scrollTo({ top: targetEl.offsetTop - offset, behavior: 'smooth' });
+            try { history.replaceState(null, null, targetId); } catch (err) { /* file:// 等场景忽略 */ }
         });
     });
 
-    // 导航栏阴影效果
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 100) {
-            nav.classList.add('scrolled');
-        } else {
-            nav.classList.remove('scrolled');
-        }
-    });
+    // 导航阴影 + 返回顶部 + 当前区块高亮
+    var nav = document.querySelector('nav');
+    var backTop = document.getElementById('back-to-top');
+    var sections = document.querySelectorAll('section[id]');
+    var navLinks = document.querySelectorAll('nav a[href^="#"]');
 
-    // 返回顶部按钮
-    const backToTopButton = document.getElementById('back-to-top');
-    if (backToTopButton) {
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 300) {
-                backToTopButton.classList.add('visible');
-            } else {
-                backToTopButton.classList.remove('visible');
+    function onScroll() {
+        if (nav) nav.classList.toggle('scrolled', window.scrollY > 100);
+        if (backTop) backTop.classList.toggle('show', window.scrollY > 300);
+        var pos = window.scrollY + 130;
+        var current = '';
+        sections.forEach(function (s) {
+            if (pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight) current = s.id;
+        });
+        navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (backTop) {
+        backTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // 打字机标题
+    var typingEl = document.getElementById('typing-text');
+    if (typingEl) {
+        var fullText = typingEl.textContent;
+        typingEl.textContent = '';
+        var ti = 0;
+        (function type() {
+            if (ti < fullText.length) {
+                typingEl.textContent += fullText.charAt(ti++);
+                setTimeout(type, 160);
             }
-        });
-
-        backToTopButton.addEventListener('click', function() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
+        })();
     }
 
-    // 暗黑模式切换
-    const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    
-    // 从本地存储中获取主题设置
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-        htmlElement.setAttribute('data-theme', savedTheme);
-        themeToggle.checked = savedTheme === 'dark';
-    }
-    
-    themeToggle.addEventListener('change', function() {
-        if (this.checked) {
-            htmlElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            htmlElement.setAttribute('data-theme', 'light');
-            localStorage.setItem('theme', 'light');
-        }
-    });
-
-    // 高亮当前活动的导航链接
-    function highlightCurrentSection() {
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('nav a');
-        
-        let currentSectionId = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            
-            if (window.scrollY >= sectionTop - 100 && window.scrollY < sectionTop + sectionHeight - 100) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-        
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentSectionId}`) {
-                link.classList.add('active');
-            }
-        });
-    }
-    
-    window.addEventListener('scroll', highlightCurrentSection);
-    highlightCurrentSection(); // 初始化时运行一次
-
-    // 打字效果
-    function typeText(element, text, speed) {
-        let i = 0;
-        element.textContent = '';
-        
-        function type() {
-            if (i < text.length) {
-                element.textContent += text.charAt(i);
-                i++;
-                setTimeout(type, speed);
-            }
-        }
-        
-        type();
-    }
-    
-    const typingElement = document.getElementById('typing-text');
-    if (typingElement) {
-        const originalText = typingElement.textContent;
-        typeText(typingElement, originalText, 150);
-    }
-
-    // 技能条动画
-    function animateSkills() {
-        const skillBars = document.querySelectorAll('.skill-progress');
-        
-        skillBars.forEach(bar => {
-            const percent = bar.getAttribute('data-percent');
-            bar.style.width = '0%';
-            
-            setTimeout(() => {
-                bar.style.width = percent + '%';
-            }, 200);
-        });
-    }
-    
-    // 核心优势悬停效果增强
-    const coreValueItems = document.querySelectorAll('.core-value-item');
-    coreValueItems.forEach(item => {
-        item.addEventListener('mouseenter', function() {
-            this.classList.add('hover-effect');
-        });
-        
-        item.addEventListener('mouseleave', function() {
-            this.classList.remove('hover-effect');
-        });
-    });
-
-    // 添加淡入动画
-    function addFadeInAnimation() {
-        const elementsToAnimate = document.querySelectorAll('.core-value-item, .timeline-item, .skill-category, .publication-item, .testimonial-item, .honor-item, .impact-item');
-        
-        elementsToAnimate.forEach(element => {
-            element.classList.add('fade-in');
-        });
-    }
-    
-    // 检查元素是否在视口中
-    function isInViewport(element) {
-        const rect = element.getBoundingClientRect();
-        return (
-            rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
-            rect.bottom >= 0
-        );
-    }
-    
-    // 当元素进入视口时触发动画
-    function handleScrollAnimation() {
-        const sections = document.querySelectorAll('section');
-        
-        sections.forEach(section => {
-            if (isInViewport(section) && !section.classList.contains('animated')) {
-                section.classList.add('animated');
-                
-                // 为各部分元素添加动画
-                const elementsToAnimate = section.querySelectorAll('.core-value-item, .timeline-item, .skill-item, .publication-item, .testimonial-item, .honor-item, .impact-item');
-                
-                elementsToAnimate.forEach((element, index) => {
-                    element.style.animationDelay = `${0.1 * index}s`;
-                    element.classList.add('fade-in');
-                });
-                
-                // 如果是技能区域，触发技能条动画
-                if (section.id === 'skills') {
-                    animateSkills();
-                }
-            }
-        });
-    }
-    
-    // 首次加载时和滚动时都检查动画
-    handleScrollAnimation();
-    window.addEventListener('scroll', handleScrollAnimation);
-
-    // 卡片翻转效果
-    const cardFlips = document.querySelectorAll('.card-flip');
-    cardFlips.forEach(card => {
-        card.addEventListener('click', function() {
-            this.querySelector('.card-inner').classList.toggle('flipped');
-        });
-    });
-
-    // 简历下载事件跟踪
-    const cvDownloadButton = document.querySelector('.cv-download a');
-    if (cvDownloadButton) {
-        cvDownloadButton.addEventListener('click', function() {
-            console.log('简历下载');
-            // 这里可以添加分析跟踪代码
-        });
-    }
-
-    // 平滑显示页面内容
-    document.body.classList.add('loaded');
-
-    // 新增功能
-    lazyLoadImages();
-    handleImageErrors();
-    setupArticleCards();
-    setupQRCodeHover();
-    setupExternalLinks();
-    setupImageZoom();
-});
-
-// 预加载图像以提高性能
-function preloadImages() {
-    const imagesToPreload = [
-        document.querySelector('.profile-photo')?.src,
-        ...Array.from(document.querySelectorAll('.school-logo img')).map(img => img.src),
-        ...Array.from(document.querySelectorAll('.work-image img')).map(img => img.src),
-        ...Array.from(document.querySelectorAll('.card-image img')).map(img => img.src)
-    ].filter(Boolean);
-    
-    imagesToPreload.forEach(src => {
-        const img = new Image();
-        img.src = src;
-    });
-}
-
-// 图片懒加载函数
-function lazyLoadImages() {
-    const images = document.querySelectorAll('img[data-src]');
-    
+    // 滚动入场动画
+    var animatedSelectors = '.core-value-item, .honor-item, .edu-card, .dual-item, .project-card, .research-card, .stat-cell, .content-card, .stack-group';
+    var animatedEls = Array.prototype.slice.call(document.querySelectorAll(animatedSelectors));
     if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.src = img.getAttribute('data-src');
-                    img.removeAttribute('data-src');
-                    observer.unobserve(img);
+                    entry.target.classList.add('fade-in');
+                    io.unobserve(entry.target);
                 }
             });
-        });
-        
-        images.forEach(img => {
-            observer.observe(img);
-        });
+        }, { threshold: 0.12 });
+        animatedEls.forEach(function (el) { io.observe(el); });
     } else {
-        // 回退到简单的滚动事件监听方式
-        function loadImagesOnScroll() {
-            images.forEach(img => {
-                if (img.getAttribute('data-src') && isInViewport(img)) {
-                    img.src = img.getAttribute('data-src');
-                    img.removeAttribute('data-src');
+        animatedEls.forEach(function (el) { el.classList.add('fade-in'); });
+    }
+
+    // 外链安全属性
+    document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+        link.setAttribute('rel', 'noopener noreferrer');
+    });
+
+    // 微信二维码悬停显示
+    document.querySelectorAll('.contact-item').forEach(function (item) {
+        var qr = item.querySelector('.wechat-qr');
+        if (!qr) return;
+        item.addEventListener('mouseenter', function () { qr.style.display = 'block'; });
+        item.addEventListener('mouseleave', function () { qr.style.display = 'none'; });
+    });
+
+    // ============ 预约 ============
+    var WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    var availGrid = document.getElementById('availability-grid');
+    var updatedEl = document.getElementById('availability-updated');
+    var modal = document.getElementById('booking-modal');
+    var modalTitleSlot = document.getElementById('slot-label');
+    var nameInput = document.getElementById('booking-name');
+    var contactInput = document.getElementById('booking-contact');
+    var topicInput = document.getElementById('booking-topic');
+    var textPreview = document.getElementById('booking-text');
+    var copyBtn = document.getElementById('booking-copy');
+    var mailBtn = document.getElementById('booking-mail');
+    var closeBtn = document.getElementById('booking-close');
+    var currentSlot = null;
+    var slotMinutes = 60;
+    var lastFocused = null;
+
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    function dateObj(dateStr) { return new Date(dateStr + 'T00:00:00+08:00'); }
+
+    function weekdayOf(dateStr) { return WEEKDAYS[dateObj(dateStr).getDay()]; }
+
+    function shortDate(dateStr) {
+        var d = dateObj(dateStr);
+        return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate());
+    }
+
+    function endOf(start) {
+        var parts = start.split(':');
+        var total = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) + slotMinutes;
+        return pad2(Math.floor(total / 60)) + ':' + pad2(total % 60);
+    }
+
+    function isPastSlot(dateStr, start) {
+        var begin = new Date(dateStr + 'T' + start + ':00+08:00');
+        var end = new Date(begin.getTime() + slotMinutes * 60000);
+        return end.getTime() <= Date.now();
+    }
+
+    function fetchAvailability() {
+        if (!availGrid || !window.fetch) return;
+        function load(url, isRetry) {
+            fetch(url, { cache: 'no-store' })
+                .then(function (r) {
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    return r.json();
+                })
+                .then(renderAvailability)
+                .catch(function () {
+                    if (!isRetry) { load('data/availability.json?v=' + Date.now(), true); return; }
+                    availGrid.innerHTML = '<p class="avail-loading">预约日历暂时无法载入，请直接邮件 <a href="mailto:SunTong@outlook.com">SunTong@outlook.com</a> 预约。</p>';
+                    if (updatedEl) updatedEl.textContent = '';
+                });
+        }
+        load('data/availability.json', false);
+    }
+
+    function safeDate(d) { return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null; }
+    function safeStart(s) { return typeof s === 'string' && /^\d{2}:\d{2}$/.test(s) ? s : null; }
+
+    function renderAvailability(data) {
+        if (!availGrid) return;
+        var win = data.window || { start_hour: 9, end_hour: 21, slot_minutes: 60 };
+        slotMinutes = win.slot_minutes || 60;
+        var days = (data.days || []).filter(function (d) { return safeDate(d.date); });
+        if (!days.length) return;
+
+        var html = '<div class="avail-cell avail-corner">时段</div>';
+        days.forEach(function (d) {
+            html += '<div class="avail-cell avail-day"><span>' + weekdayOf(d.date) + '</span><em>' + shortDate(d.date) + '</em></div>';
+        });
+        var slotCount = days[0].slots.length;
+        for (var i = 0; i < slotCount; i++) {
+            var hour = win.start_hour + i * (slotMinutes / 60);
+            html += '<div class="avail-cell avail-time">' + pad2(hour) + ':00</div>';
+            days.forEach(function (d) {
+                var s = d.slots[i];
+                if (!s || !safeStart(s.start)) { html += '<div class="avail-cell slot past">—</div>'; return; }
+                if (isPastSlot(d.date, s.start)) {
+                    html += '<div class="avail-cell slot past">—</div>';
+                } else if (s.status === 'free') {
+                    html += '<button type="button" class="avail-cell slot free" data-date="' + d.date + '" data-start="' + s.start + '">可预约</button>';
+                } else {
+                    html += '<div class="avail-cell slot busy">不可用</div>';
                 }
             });
         }
-        
-        window.addEventListener('scroll', loadImagesOnScroll);
-        loadImagesOnScroll(); // 初始检查
+        availGrid.innerHTML = html;
+        availGrid.style.gridTemplateColumns = '56px repeat(' + days.length + ', minmax(84px, 1fr))';
+
+        availGrid.addEventListener('click', function (e) {
+            var btn = e.target.closest ? e.target.closest('button.slot.free') : null;
+            if (btn) openBooking(btn.getAttribute('data-date'), btn.getAttribute('data-start'));
+        });
+
+        if (updatedEl) {
+            var gen = data.generated_at ? new Date(data.generated_at) : null;
+            updatedEl.textContent = gen
+                ? '数据更新时间：' + gen.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }) + '（北京时间）'
+                : '';
+        }
     }
-}
 
-// 图片加载失败处理
-function handleImageErrors() {
-    const images = document.querySelectorAll('img');
-    
-    images.forEach(img => {
-        img.addEventListener('error', function() {
-            // 如果图片加载失败，替换为占位图
-            if (!this.classList.contains('error-handled')) {
-                this.src = 'https://via.placeholder.com/300x200?text=图片加载失败';
-                this.classList.add('error-handled');
-            }
-        });
-    });
-}
+    function buildBookingText() {
+        if (!currentSlot) return '';
+        var name = nameInput ? nameInput.value.trim() : '';
+        var contact = contactInput ? contactInput.value.trim() : '';
+        var topic = topicInput ? topicInput.value.trim() : '';
+        return '预约：孙桐\n'
+            + '时间：' + currentSlot.date + '（' + weekdayOf(currentSlot.date) + '）' + currentSlot.start + '–' + endOf(currentSlot.start) + '（北京时间）\n'
+            + '称呼：' + (name || '（未填）') + '\n'
+            + '联系方式：' + (contact || '（未填）') + '\n'
+            + '事由：' + (topic || '（未填）');
+    }
 
-// 文章卡片悬停效果
-function setupArticleCards() {
-    const articleCards = document.querySelectorAll('.article-card');
-    
-    articleCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.classList.add('hovered');
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.classList.remove('hovered');
-        });
-    });
-}
+    function refreshPreview() {
+        if (!currentSlot) return;
+        var text = buildBookingText();
+        if (textPreview) textPreview.textContent = text;
+        if (mailBtn) {
+            var subject = '预约：' + currentSlot.date + ' ' + currentSlot.start + '–' + endOf(currentSlot.start);
+            mailBtn.setAttribute('href', 'mailto:SunTong@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text));
+        }
+    }
 
-// 二维码悬停显示
-function setupQRCodeHover() {
-    const contactItems = document.querySelectorAll('.contact-item');
-    
-    contactItems.forEach(item => {
-        const qrCode = item.querySelector('.wechat-qr');
-        if (qrCode) {
-            item.addEventListener('mouseenter', function() {
-                qrCode.style.display = 'block';
-            });
-            
-            item.addEventListener('mouseleave', function() {
-                qrCode.style.display = 'none';
+    function openBooking(date, start) {
+        if (!modal) return;
+        currentSlot = { date: date, start: start };
+        if (modalTitleSlot) {
+            modalTitleSlot.textContent = date + '（' + weekdayOf(date) + '）' + start + '–' + endOf(start) + ' · 北京时间';
+        }
+        refreshPreview();
+        modal.classList.add('open');
+        lastFocused = document.activeElement;
+        if (nameInput) nameInput.focus();
+    }
+
+    function closeBooking() {
+        if (!modal) return;
+        modal.classList.remove('open');
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+
+    if (modal) {
+        if (closeBtn) closeBtn.addEventListener('click', closeBooking);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeBooking(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeBooking(); });
+        [nameInput, contactInput, topicInput].forEach(function (input) {
+            if (input) input.addEventListener('input', refreshPreview);
+        });
+        if (copyBtn) {
+            copyBtn.addEventListener('click', function () {
+                var text = buildBookingText();
+                function done(ok) {
+                    copyBtn.innerHTML = ok ? '<i class="fas fa-check"></i> 已复制' : '<i class="fas fa-times"></i> 请手动复制';
+                    setTimeout(function () { copyBtn.innerHTML = '<i class="fas fa-copy"></i> 复制预约信息'; }, 1800);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    var ok = false;
+                    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+                    document.body.removeChild(ta);
+                    done(ok);
+                }
             });
         }
-    });
-}
+    }
 
-// 外部链接处理
-function setupExternalLinks() {
-    const externalLinks = document.querySelectorAll('a[target="_blank"]');
-    
-    externalLinks.forEach(link => {
-        // 安全考虑：为外部链接添加rel属性
-        if (!link.hasAttribute('rel')) {
-            link.setAttribute('rel', 'noopener noreferrer');
-        }
-        
-        // 为链接添加图标（如果还没有）
-        if (!link.querySelector('.fa-external-link-alt') && !link.querySelector('.fa-arrow-right')) {
-            const icon = document.createElement('i');
-            icon.className = 'fas fa-external-link-alt';
-            icon.style.marginLeft = '5px';
-            icon.style.fontSize = '0.8em';
-            link.appendChild(icon);
-        }
-    });
-}
-
-// 图片缩放查看功能
-function setupImageZoom() {
-    const zoomableImages = document.querySelectorAll('.work-image img, .article-image img');
-    
-    zoomableImages.forEach(img => {
-        img.addEventListener('click', function() {
-            const modal = document.createElement('div');
-            modal.className = 'image-zoom-modal';
-            modal.style.position = 'fixed';
-            modal.style.top = '0';
-            modal.style.left = '0';
-            modal.style.width = '100%';
-            modal.style.height = '100%';
-            modal.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
-            modal.style.display = 'flex';
-            modal.style.alignItems = 'center';
-            modal.style.justifyContent = 'center';
-            modal.style.zIndex = '9999';
-            modal.style.cursor = 'zoom-out';
-            
-            const zoomedImg = document.createElement('img');
-            zoomedImg.src = this.src;
-            zoomedImg.style.maxWidth = '90%';
-            zoomedImg.style.maxHeight = '90%';
-            zoomedImg.style.objectFit = 'contain';
-            zoomedImg.style.transition = 'transform 0.3s ease';
-            
-            modal.appendChild(zoomedImg);
-            document.body.appendChild(modal);
-            
-            modal.addEventListener('click', function() {
-                this.remove();
-            });
-        });
-        
-        // 添加指示器表明图片可缩放
-        img.style.cursor = 'zoom-in';
-    });
-}
-
-// 执行预加载
-window.onload = function() {
-    preloadImages();
-}; 
+    fetchAvailability();
+});
